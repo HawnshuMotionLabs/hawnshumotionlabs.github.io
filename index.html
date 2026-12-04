@@ -300,6 +300,12 @@ footer{position:relative;z-index:3;background:var(--blue);padding-bottom:110px;d
   .pit{height:62vh;height:62svh}
 }
 @media (hover:none){ .pit,.ptile{touch-action:pan-y} .ptile{cursor:pointer} }
+/* phones: blend modes force the whole screen to re-composite every frame, so swap them for plain colours */
+@media (hover:none),(max-width:760px){
+  header.nav{mix-blend-mode:normal;background:linear-gradient(rgba(7,7,10,.82),rgba(7,7,10,0))}
+  .hwrap,.reelword,.wallcap .n{mix-blend-mode:normal}
+  .reelword{text-shadow:0 4px 30px rgba(0,0,0,.6)}
+}
 @media (max-aspect-ratio:1/1){
   .mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));aspect-ratio:auto;width:min(92vw,520px);height:min(80svh,170vw)}
 }
