@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Bunty</title>
+<meta name="claude:search" content="A private, phone-first birthday surprise website with several pages. It opens with a midnight countdown and a password, then an envelope letter, a short love story, a swipeable polaroid scrapbook, a jar of reasons, an apology with promises, love coupons, a cake to blow out and a finale. Dark plum night palette with rose and gold accents.">
+<meta name="theme-color" content="#1c0f1e">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;0,800;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1c0f1e;--bg2:#2b1530;--ink:#fff3e6;--soft:#e9cfd9;--rose:#ff6f91;--rose2:#ff9fb4;--gold:#ffd36e;--card:#fffaf3;--cardink:#3a1d33}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+button{font:inherit;cursor:pointer;border:0}
+h1,h2,h3{line-height:1.1;margin:0 0 .4em;font-weight:800}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:52px;padding:0 1.6em;border-radius:999px;background:var(--rose);color:#fff;font-weight:600;font-size:17px;box-shadow:0 8px 24px rgba(255,111,145,.35);transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid rgba(255,243,230,.35);box-shadow:none}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#3a1a3d 0%,var(--bg) 60%)}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.6;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+.fh{position:absolute;bottom:-40px;color:var(--rose);opacity:.35;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg)}}
+#app{position:fixed;inset:0;z-index:1}
+.pg{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:calc(env(safe-area-inset-top) + 56px) 20px calc(env(safe-area-inset-bottom) + 28px)}
+.pg.on{display:flex;animation:fade .6s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+.wrap{width:100%;max-width:460px;margin:auto 0;display:flex;flex-direction:column;align-items:center;text-align:center}
+.kicker{color:var(--rose2);font-size:14px;letter-spacing:.02em;margin-bottom:.6em}
+.big{font-size:clamp(34px,10vw,48px)}
+.mid{font-size:clamp(26px,7.5vw,34px)}
+.lead{color:var(--soft);font-size:16px;margin:0 0 1.4em}
+#dots{position:fixed;top:calc(env(safe-area-inset-top) + 16px);left:0;right:0;z-index:5;display:none;justify-content:center;gap:6px;pointer-events:none}
+#dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,243,230,.25);transition:all .3s}
+#dots i.done{background:var(--rose)}
+#dots i.now{width:22px;border-radius:4px;background:var(--gold)}
+#topbar{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top) + 52px);z-index:4;background:linear-gradient(var(--bg) 70%,rgba(28,15,30,0));pointer-events:none;display:none}
+#back{position:fixed;top:calc(env(safe-area-inset-top) + 6px);left:8px;z-index:6;width:44px;height:44px;border-radius:50%;background:transparent;color:var(--soft);font-size:22px;display:none}
+.next{margin-top:28px}
+</style>
+<div id="sky" aria-hidden="true"></div>
+<div id="topbar" aria-hidden="true"></div><div id="dots" aria-hidden="true"></div>
+<button id="back" aria-label="Go back">&#8592;</button>
+<main id="app">
+
+<!-- 0 LOCK -->
+<style>
+.clock{display:flex;gap:10px;margin:10px 0 22px}
+.clock div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 0;width:72px}
+.clock b{display:block;font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.clock span{font-size:12px;color:var(--soft)}
+.moon{width:120px;height:120px;border-radius:50%;margin-bottom:26px;background:radial-gradient(circle at 35% 35%,#fff7e0,#ffd36e 60%,#e8a94a);box-shadow:0 0 60px 10px rgba(255,211,110,.35);animation:glow 4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 90px 22px rgba(255,211,110,.5)}}
+</style>
+<section class="pg" id="p0">
+ <div class="wrap">
+  <div class="moon" aria-hidden="true"></div>
+  <p class="kicker">oye pankhudiyaa</p>
+  <h1 class="big">kuch hai tere liye</h1>
+  <p class="lead" id="lockmsg">12 baje khulega. ek second pehle bhi nahi. pata hai impatient hai tu, par ruk ja thoda</p>
+  <div class="clock" id="clock"><div><b id="ch">00</b><span>ghante</span></div><div><b id="cm">00</b><span>min</span></div><div><b id="cs">00</b><span>sec</span></div></div>
+  <p class="lead" style="font-size:14px">page khula rakh ya 12 baje wapas aa. tab tak araam se chala, okay?</p>
+ </div>
+</section>
+
+<!-- 1 PASSWORD -->
+<style>
+.lockicon{width:74px;height:74px;border-radius:22px;display:grid;place-items:center;background:var(--rose);margin-bottom:22px;box-shadow:0 10px 30px rgba(255,111,145,.45)}
+#pw{width:100%;max-width:300px;height:56px;border-radius:16px;border:1.5px solid rgba(255,243,230,.3);background:rgba(255,255,255,.07);color:var(--ink);font:600 18px Poppins,sans-serif;text-align:center;padding:0 16px;margin-bottom:14px}
+#pw::placeholder{color:rgba(255,243,230,.45);font-weight:400}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#pwmsg{min-height:1.6em;color:var(--gold);font-size:15px;margin:0 0 14px}
+</style>
+<section class="pg" id="p1">
+ <div class="wrap">
+  <div class="lockicon" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+  <p class="kicker">12 baj gaye. aaj tera din hai</p>
+  <h1 class="mid">password daal</h1>
+  <p class="lead">jab main sabse zyada irritating hota hu tab tujhe kya bulata hu?</p>
+  <form id="pwform" style="width:100%;display:flex;flex-direction:column;align-items:center" autocomplete="off">
+   <input id="pw" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="yaha likh" aria-label="Password">
+   <p id="pwmsg" role="status"></p>
+   <button class="btn" type="submit">khol</button>
+  </form>
+ </div>
+</section>
+
+<!-- 2 ENVELOPE -->
+<style>
+.env{position:relative;width:290px;height:190px;margin:30px 0 20px;cursor:pointer}
+.env .back{position:absolute;inset:0;background:#e8798f;border-radius:10px}
+.env .letter{position:absolute;left:14px;right:14px;top:14px;height:160px;background:var(--card);border-radius:8px;transition:transform .9s cubic-bezier(.2,.8,.2,1) .35s;color:var(--cardink);font-weight:600;display:flex;justify-content:center;padding-top:16px;font-size:15px}
+.env .letter{z-index:1}.env .front{position:absolute;inset:0;z-index:2;border-radius:10px;background:linear-gradient(155deg,transparent 49.5%,#f08aa0 50%) left/50% 100% no-repeat,linear-gradient(205deg,transparent 49.5%,#f08aa0 50%) right/50% 100% no-repeat}
+.env .flap{position:absolute;left:0;right:0;top:0;height:120px;transform-origin:top;transition:transform .6s ease;clip-path:polygon(0 0,100% 0,50% 100%);background:#d9607a;z-index:3}
+.env .seal{position:absolute;left:50%;top:92px;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:var(--gold);z-index:4;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.3);transition:opacity .3s}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .seal{opacity:0}
+.env.open .letter{transform:translateY(-120px)}
+.tap{color:var(--soft);font-size:14px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.4}}
+#note{display:none;width:100%;background:var(--card);color:var(--cardink);border-radius:18px;padding:24px 22px;text-align:left;font-size:16px;line-height:1.75;box-shadow:0 20px 50px rgba(0,0,0,.35);margin-top:6px;min-height:200px}
+#note p{margin:0 0 .9em}
+</style>
+<section class="pg" id="p2">
+ <div class="wrap">
+  <p class="kicker">happy birthday bunty</p>
+  <h1 class="mid">ek chitthi aayi hai</h1>
+  <div class="env" id="env" role="button" tabindex="0" aria-label="Open the envelope">
+   <div class="back"></div><div class="letter">meri pankhudiyaa ke liye</div><div class="front"></div><div class="flap"></div>
+   <div class="seal" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="#d9607a"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3.2 4.5 6.9 4.5c2 0 3.4 1.1 5.1 3 1.7-1.9 3.1-3 5.1-3 3.7 0 6 3.8 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg></div>
+  </div>
+  <p class="tap" id="taphint">envelope pe tap kar</p>
+  <div id="note" aria-live="polite"></div>
+  <button class="btn next" id="n2" style="display:none">aage chal</button>
+ </div>
+</section>
+
+<!-- 3 STORY -->
+<style>
+.days{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:16px 18px;width:100%;margin-bottom:26px}
+.days b{display:block;font-size:46px;font-weight:800;color:var(--gold);line-height:1.1;font-variant-numeric:tabular-nums}
+.days span{color:var(--soft);font-size:14px}
+.chap{width:100%;text-align:left;position:relative;padding:0 0 30px 28px;border-left:2px dashed rgba(255,111,145,.45);margin-left:10px}
+.chap:last-of-type{border-color:transparent}
+.chap::before{content:"";position:absolute;left:-9px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 5px rgba(255,111,145,.2)}
+.chap h3{font-size:20px;margin:0 0 .3em;color:var(--ink)}
+.chap small{display:block;color:var(--rose2);font-size:13px;margin-bottom:4px}
+.chap p{margin:0 0 12px;color:var(--soft);font-size:15.5px}
+.chap img{width:100%;border-radius:14px;aspect-ratio:4/3;object-fit:cover;background:var(--bg2);display:block}
+</style>
+<section class="pg" id="p3">
+ <div class="wrap">
+  <p class="kicker">thoda flashback</p>
+  <h1 class="mid">best friend se meri poori duniya tak</h1>
+  <div class="days"><b id="dcount">0</b><span>din ho gaye 13 feb 2025 se. aur counting</span></div>
+  <div class="chap"><small>4 saal</small><h3>pehle best friends the</h3><p>4 saal sirf dost the. bakchodi, raat bhar ki baatein, ek dusre ko "bro" bolna. sach mein mujhe idea nahi tha ki aage kya hone wala hai</p><img loading="lazy" src="photos/p013.jpg" alt=""></div>
+  <div class="chap"><small>taki taki</small><h3>pehli baar taki taki</h3><p>zebra shirt, thumbs up, aur zero idea. pata nahi us raat kya hua, par kuch toh badal gaya. apni best friend ko dekha aur nazar hi nahi hati</p><img loading="lazy" src="photos/x_takitaki.jpg" alt="" style="aspect-ratio:3/4;object-position:50% 62%"></div>
+  <div class="chap"><small>daman</small><h3>jab maine finally bol diya</h3><p>daman mein zameen pe baithe the. main muh chupa ke pagal ki tarah hass raha tha kyuki itna nervous tha. usi raat bol diya tha. dekh hum dono ko, kuch pata hi nahi tha aage kya hoga</p><img loading="lazy" src="photos/x_daman.jpg" alt=""></div>
+  <div class="chap"><small>almost 1 saal</small><h3>maine tera bohot peecha kiya</h3><p>phir lagbhag ek saal maine tera peecha kiya. beech mein bohot kuch kharab hua, tu chahti toh chali ja sakti thi. par tune patience rakha, aur dheere dheere tujhe main pasand aane laga. jaisa main hu, waisa</p><img loading="lazy" src="photos/p011.jpg" alt=""></div>
+  <div class="chap"><small>10 din pehle</small><h3>mahakumbh</h3><p>officially saath aane se 10 din pehle. itni lights, itni bheed, aur mujhe bas tu dikh rahi thi. meri life ki sabse magical trip thi, aur wahi pe samajh aa gaya tha ki ye real hai</p><img loading="lazy" src="photos/x_mahakumbh.jpg" alt="" style="aspect-ratio:16/10"></div>
+  <div class="chap"><small>13 feb 2025</small><h3>tune haan bola</h3><p>best friend, phir crush, phir meri. finally. officially. aaj bhi yaad hai kaisa feel hua tha</p><img loading="lazy" src="photos/p009.jpg" alt=""></div>
+  <div class="chap"><small>jis din sab badal gaya</small><h3>pehli baar meri bike chalayi</h3><p>bachhe jaisi smile leke baithi thi tu. us din ke baad teri life hi badal gayi, aur sach bolu toh tujhe aise khush dekh ke meri bhi</p><img loading="lazy" src="photos/x_firstride.jpg" alt="" style="aspect-ratio:3/4;object-position:50% 60%"></div>
+  <button class="btn next" data-next>aage</button>
+ </div>
+</section>
+
+<!-- 4 HER -->
+<style>
+.trait{width:100%;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:10px;margin-bottom:12px}
+.trait img{width:96px;height:96px;border-radius:12px;object-fit:cover;background:var(--bg2)}
+.trait h3{font-size:18px;margin:0 0 2px}
+.trait p{margin:0;color:var(--soft);font-size:14.5px;line-height:1.5}
+</style>
+<section class="pg" id="p4">
+ <div class="wrap">
+  <p class="kicker">thoda sa</p>
+  <h1 class="mid">tere baare mein, jo tujhe shayad pata nahi ki mujhe pata hai</h1>
+  <div id="traits" style="width:100%"></div>
+  <button class="btn next" data-next>aage</button>
+ </div>
+</section>
+
+<!-- 5 SCRAPBOOK -->
+<style>
+#strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:calc(100% + 40px);margin:0 -20px;padding:16px 0 26px;scrollbar-width:none}
+#strip::-webkit-scrollbar{display:none}
+.pol{flex:0 0 100%;scroll-snap-align:center;display:flex;justify-content:center;padding:0 34px}
+.pol figure{margin:0;background:var(--card);padding:12px 12px 0;border-radius:6px;box-shadow:0 18px 40px rgba(0,0,0,.45);width:100%;max-width:340px}
+.pol .ph{width:100%;aspect-ratio:4/5;background:#e8dcd0;overflow:hidden}
+.pol img{width:100%;height:100%;object-fit:cover;display:block}
+.pol figcaption{color:var(--cardink);font-size:15px;font-weight:600;padding:12px 4px 16px;text-align:center}
+.pctl{display:flex;align-items:center;gap:18px}
+.round{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.1);color:var(--ink);font-size:22px}
+#pcount{font-variant-numeric:tabular-nums;color:var(--soft);font-size:15px;min-width:70px}
+</style>
+<section class="pg" id="p5">
+ <div class="wrap">
+  <p class="kicker">alag jagah, alag time, same hum</p>
+  <h1 class="mid">hamari photos</h1>
+  <p class="lead" style="margin-bottom:0">swipe karti ja. bohot saari hai, aur phone mein toh isse bhi zyada hai</p>
+  <div id="strip"></div>
+  <div class="pctl"><button class="round" id="pprev" aria-label="Previous photo">&#8249;</button><span id="pcount">1 / 1</span><button class="round" id="pnext" aria-label="Next photo">&#8250;</button></div>
+  <button class="btn next" data-next>aage</button>
+ </div>
+</section>
+
+<!-- 6 JAR -->
+<style>
+.jar{position:relative;width:190px;height:230px;margin:18px 0 10px;cursor:pointer}
+.jar .lid{position:absolute;left:35px;right:35px;top:0;height:28px;border-radius:8px;background:var(--gold)}
+.jar .glass{position:absolute;left:10px;right:10px;top:24px;bottom:0;border-radius:30px 30px 40px 40px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.3);overflow:hidden}
+.jar .glass i{position:absolute;width:30px;height:20px;border-radius:4px}
+.jar.pop{animation:wob .4s}
+@keyframes wob{30%{transform:rotate(-6deg)}70%{transform:rotate(6deg)}}
+#slip{min-height:140px;width:100%;background:var(--card);color:var(--cardink);border-radius:16px;padding:22px;font-size:18px;font-weight:600;line-height:1.5;display:grid;place-items:center;box-shadow:0 14px 34px rgba(0,0,0,.35);margin-top:10px}
+#slip.in{animation:fade .5s ease both}
+#jarn{color:var(--soft);font-size:14px;margin-top:12px}
+</style>
+<section class="pg" id="p6">
+ <div class="wrap">
+  <p class="kicker">jar pe tap kar. baar baar</p>
+  <h1 class="mid">tujhse pyaar kyu hai</h1>
+  <div class="jar" id="jar" role="button" tabindex="0" aria-label="Pull out a reason"><div class="glass" id="glass"></div><div class="lid"></div></div>
+  <div id="slip">chal tap kar ♡</div>
+  <p id="jarn"></p>
+  <button class="btn next" data-next>aage</button>
+ </div>
+</section>
+
+<!-- 7 SORRY -->
+<style>
+.sorry{width:100%;background:var(--card);color:var(--cardink);border-radius:20px;padding:26px 22px;text-align:left;font-size:16.5px;line-height:1.75;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.sorry p{margin:0 0 1em}
+.sorry .sig{font-weight:600;margin:0}
+.sorry img{width:100%;border-radius:14px;aspect-ratio:1/1;object-fit:cover;margin-bottom:18px;display:block;background:#eee}
+.choice{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+#sorryreply{display:none;margin-top:18px;color:var(--gold);font-size:17px;font-weight:600}
+</style>
+<section class="pg" id="p7">
+ <div class="wrap">
+  <p class="kicker">cake se pehle ek zaroori baat</p>
+  <h1 class="mid">sorry bebuu</h1>
+  <div class="sorry">
+   <img loading="lazy" src="photos/p080.jpg" alt="">
+   <p>pichle kuch time se maine tujhe woh time, woh attention, woh pyaar nahi diya jo tu deserve karti hai. kaam, phone, apni hi duniya mein ghusa raha, aur tu wait karti rahi. phir tujhe ro ke bolna pada ki main tera dil tod raha hu. ye baat mujhe kabhi nahi bhulegi ki tujhe bolna pada.</p>
+   <p>us din tujhe aise dekh ke mere andar bhi kuch toot gaya. tune kabhi kuch maanga nahi, hamesha bina maange diya hai. aur badle mein maine tujhe akela feel karaya. i'm really really sorry bunty.</p>
+   <p>ye sorry mood theek karne ke liye nahi hai. usi din maine decide kar liya tha ki ab badlunga, aur woh insaan banunga jo tu deserve karti hai. baatein nahi karunga, roz karke dikhaunga.</p>
+   <p class="sig">— tera</p>
+  </div>
+  <div class="choice">
+   <button class="btn" id="fyes">maaf kiya</button>
+   <button class="btn ghost" id="fno">abhi bhi thoda gussa hu</button>
+  </div>
+  <p id="sorryreply" role="status"></p>
+  <button class="btn next" data-next id="n7" style="display:none">mere promises</button>
+ </div>
+</section>
+
+<!-- 8 PROMISES + COUPONS -->
+<style>
+.prom{width:100%;text-align:left;margin:0 0 26px;padding:0;list-style:none}
+.prom li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);color:var(--soft);font-size:15.5px}
+.prom li b{color:var(--ink);font-weight:600}
+.prom svg{flex:none;margin-top:3px}
+.cps{width:100%;display:grid;gap:12px}
+.cp{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 92px;background:var(--gold);color:#3a2408;border-radius:14px;overflow:hidden;text-align:left}
+.cp div{padding:14px 16px}
+.cp h3{font-size:17px;margin:0 0 2px}
+.cp p{margin:0;font-size:13px;opacity:.8}
+.cp button{background:#3a2408;color:var(--gold);font-weight:600;font-size:14px;border-left:2px dashed var(--gold)}
+.cp.used{background:#7a6a4c;color:#f4e6c8}
+.cp.used button{background:#2a2015;color:#b9a77a}
+</style>
+<section class="pg" id="p8">
+ <div class="wrap">
+  <p class="kicker">sirf baatein nahi. ye sach mein karunga</p>
+  <h1 class="mid">ab se</h1>
+  <ul class="prom" id="prom"></ul>
+  <h2 class="mid" style="font-size:26px">aur kuch coupons</h2>
+  <p class="lead">kabhi expire nahi honge. jo chahiye uska screenshot bhej dena, main haazir</p>
+  <div class="cps" id="cps"></div>
+  <button class="btn next" data-next>ek aur cheez</button>
+ </div>
+</section>
+
+<!-- 9 OPEN WHEN -->
+<style>
+.ows{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ow{position:relative;aspect-ratio:1.25;border-radius:12px;background:#e8798f;color:#fff;padding:12px;text-align:left;font-weight:600;font-size:14.5px;line-height:1.35;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.ow::before{content:"";position:absolute;left:0;right:0;top:0;height:55%;background:#d9607a;clip-path:polygon(0 0,100% 0,50% 100%)}
+.ow small{display:block;font-weight:400;opacity:.85;font-size:12px}
+.ow.read{background:#9c5b6b}.ow.read::before{background:#84485a}
+#owm{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(15,6,16,.75);padding:24px}
+#owm.on{display:flex;animation:fade .35s ease both}
+#owm .card{width:100%;max-width:400px;background:var(--card);color:var(--cardink);border-radius:20px;padding:26px 22px 20px;text-align:left;font-size:17px;line-height:1.7}
+#owm h3{font-size:20px;color:#d9607a}
+</style>
+<section class="pg" id="p9">
+ <div class="wrap">
+  <p class="kicker">teri solo ride ke liye</p>
+  <h1 class="mid">open when…</h1>
+  <p class="lead">raste ke liye chhoti chhoti chitthiyan. sambhal ke rakhna. waise mujhe pata hai tu abhi sab khol degi</p>
+  <figure style="margin:0 0 20px;width:100%"><img loading="lazy" src="photos/x_marigold.jpg" alt="" style="width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 55%;border-radius:18px;display:block"><figcaption style="color:var(--soft);font-size:14px;margin-top:10px">tere haath pe likha hai "wait for me to come home". karunga. hamesha</figcaption></figure>
+  <div class="ows" id="ows"></div>
+  <button class="btn next" data-next>last surprise</button>
+ </div>
+</section>
+<div id="owm" role="dialog" aria-modal="true"><div class="card"><h3 id="owt"></h3><p id="owb" style="margin:0 0 18px"></p><button class="btn" id="owc" style="width:100%">band kar</button></div></div>
+
+<!-- 10 CAKE -->
+<style>
+.cake{position:relative;width:260px;height:250px;margin:40px 0 10px}
+.tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px}
+.t1{bottom:0;width:240px;height:90px;background:#f7a8b8}
+.t2{bottom:80px;width:180px;height:80px;background:#fff0e6}
+.t1::after,.t2::after{content:"";position:absolute;left:0;right:0;top:0;height:18px;border-radius:14px 14px 50% 50%;background:var(--rose)}
+.t2::after{background:#ffd1dc}
+.plate{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);width:280px;height:16px;border-radius:50%;background:rgba(255,255,255,.2)}
+.cdl{position:absolute;bottom:156px;width:12px;height:46px;border-radius:4px;background:repeating-linear-gradient(45deg,#fff 0 6px,var(--rose) 6px 12px);cursor:pointer}
+.cdl::before{content:"";position:absolute;left:50%;top:-24px;width:16px;height:24px;margin-left:-8px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff6c2,#ffb84d 60%,#ff7b2e);box-shadow:0 0 20px 6px rgba(255,190,80,.6);animation:flick .3s ease-in-out infinite alternate;transition:opacity .3s}
+.cdl.out::before{opacity:0}
+.cdl::after{content:"";position:absolute;inset:-26px -16px -4px}
+@keyframes flick{to{transform:scale(.92) rotate(3deg)}}
+#cakemsg{min-height:3.2em;color:var(--soft)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:20}
+</style>
+<section class="pg" id="p10">
+ <div class="wrap">
+  <p class="kicker">aankhein band, wish maang</p>
+  <h1 class="mid">candles bujha</h1>
+  <div class="cake" id="cake"><div class="plate"></div><div class="tier t1"></div><div class="tier t2"></div></div>
+  <p id="cakemsg">har flame pe tap kar</p>
+  <button class="btn next" data-next id="n9" style="display:none">last page</button>
+ </div>
+</section>
+
+<!-- 11 FINALE -->
+<style>
+#p11{padding:0}
+.fin{position:relative;width:100%;min-height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:40px 24px calc(env(safe-area-inset-bottom) + 34px)}
+.fin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.fin::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,rgba(28,15,30,.1) 0%,rgba(28,15,30,.35) 40%,rgba(28,15,30,.96) 78%)}
+.fin .big{font-size:clamp(40px,12vw,58px)}
+.fin p{color:var(--soft);max-width:420px;margin:0 0 1em}
+.nick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 22px}
+.nick span{background:rgba(255,111,145,.2);color:var(--rose2);padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600}
+#mont{position:absolute;inset:0;z-index:5;background:#000;display:none;align-items:center;justify-content:center}
+#mont.on{display:flex}
+#mont img{width:100%;height:100%;object-fit:cover;animation:kb .42s ease-out both}
+@keyframes kb{from{opacity:.3;transform:scale(1.12)}to{opacity:1;transform:scale(1)}}
+#montcap{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 60px);left:0;right:0;text-align:center;font-weight:800;font-size:clamp(30px,9vw,44px);color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+.fa{opacity:0}
+#p11.go .fa{animation:rise .9s cubic-bezier(.2,.8,.2,1) var(--d) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.ily{font-size:clamp(28px,8vw,38px);font-weight:800;color:var(--rose2);margin:.2em 0 .4em!important}
+.fin img{object-position:50% 40%}
+.fin::before{background:linear-gradient(to bottom,rgba(28,15,30,.15) 0%,rgba(28,15,30,.5) 25%,rgba(28,15,30,.93) 45%)!important}
+</style>
+<section class="pg" id="p11">
+ <div id="mont" aria-hidden="true"><img id="montimg" alt=""><div id="montcap"></div></div>
+ <div class="fin">
+  <img loading="lazy" src="photos/x_beachgate.jpg" alt="">
+  <p class="kicker fa" style="--d:.2s">21 december</p>
+  <h1 class="big fa" style="--d:.5s">happy birthday<br>shruti</h1>
+  <div class="nick fa" style="--d:1s"><span>bunty</span><span>bacchu</span><span>bebuu</span><span>buntyyy</span><span>pankhudiyaa</span><span>baccha</span></div>
+  <p class="fa" style="--d:1.5s">4 saal dost. 1 saal tera peecha. aur ab tu meri sab kuch hai.<br>is saal tujhe woh pyaar milega jo tu hamesha se deserve karti thi. promise.</p>
+  <p class="fa" style="--d:2s">araam se chalana. time pe khana. wapas aake sab sunana.</p>
+  <p class="ily fa" style="--d:2.6s">i love you, bunty ♡</p>
+  <button class="btn ghost fa" style="--d:3.2s;margin-top:8px" id="replay">phir se dekh</button>
+ </div>
+</section>
+
+</main>
+<canvas id="confetti"></canvas>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const UNLOCK=Date.UTC(2026,11,20,18,30,0); // 21 Dec 2026 00:00 IST
+const N=12; let cur=0;
+const store={get(k){try{return localStorage.getItem('bunty_'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('bunty_'+k,v)}catch(e){}}};
+
+/* sky */
+const sky=$('sky');
+let sh='';for(let i=0;i<45;i++)sh+=`<i class="star" style="left:${Math.random()*100}%;top:${Math.random()*70}%;animation-delay:${(Math.random()*3).toFixed(2)}s"></i>`;
+for(let i=0;i<9;i++)sh+=`<span class="fh" style="left:${Math.random()*95}%;font-size:${12+Math.random()*16}px;animation-duration:${14+Math.random()*14}s;animation-delay:-${(Math.random()*20).toFixed(1)}s">♥</span>`;
+sky.innerHTML=sh;
+
+/* nav */
+const dots=$('dots');dots.innerHTML=Array.from({length:N-2},()=>'<i></i>').join('');
+function go(i){
+ i=Math.max(0,Math.min(N-1,i));
+ document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+ const p=$('p'+i);p.classList.add('on');p.scrollTop=0;cur=i;
+ const showNav=i>=2;dots.style.display=showNav?'flex':'none';$('topbar').style.display=showNav&&i!==11?'block':'none';$('back').style.display=i>=3?'block':'none';
+ [...dots.children].forEach((d,k)=>{d.className=k+2<i?'done':(k+2===i?'now':'')});
+ if(i>=2)store.set('page',String(i));
+ if(i===3)countDays();
+ if(i===5)loadNear();
+ if(i===10&&typeof preloadMont==='function')preloadMont();
+}
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>go(cur+1)));
+$('back').addEventListener('click',()=>go(cur-1));
+
+/* 0 lock */
+const preview=location.hash==='#sneak-peek';
+let lockT=null;
+function tick(){
+ const ms=UNLOCK-Date.now();
+ if(ms<=0||preview){clearInterval(lockT);if(cur===0)go(1);return}
+ const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;
+ $('ch').textContent=String(h).padStart(2,'0');$('cm').textContent=String(m).padStart(2,'0');$('cs').textContent=String(sec).padStart(2,'0');
+ if(h>=24)$('lockmsg').textContent='abhi nahi bacchu. 21 tareek ko 12 baje aana';
+}
+
+/* 1 password */
+const OK=['bunty','bacchu','bebu','bacha','pankhudiya','pankhudiyaa'];
+function norm(s){return (s||'').toLowerCase().replace(/[^a-z]/g,'').replace(/(.)\1+/g,'$1')}
+let tries=0;
+$('pwform').addEventListener('submit',e=>{
+ e.preventDefault();
+ const v=norm($('pw').value);
+ if(OK.map(norm).includes(v)){
+  $('pwmsg').textContent='hiii bunty ♡';store.set('in','1');
+  setTimeout(()=>go(2),700);
+ }else{
+  tries++;const f=$('pwform');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');
+  $('pwmsg').textContent=tries<2?'galat. dimaag laga bakchod':'hint: b se shuru, y pe khatam. b _ _ _ _ y';
+ }
+});
+
+/* 2 envelope */
+const letter=["happy birthday meri bunty", "ek text bhejna bohot kam lag raha tha. tere liye kuch alag banana tha, kuch aisa jo tu baar baar khol ke dekh sake. toh ye bana diya", "isme hamari kahani hai, hamari photos hai, aur kuch baatein jo main shayad muh pe kabhi theek se bol nahi paata", "araam se dekhna, jaldi mat karna. chal neeche tap kar"];
+let typed=false,typing=false,skip=false;
+function openEnv(){
+ const env=$('env');if(env.classList.contains('open'))return;
+ env.classList.add('open');$('taphint').style.display='none';
+ setTimeout(typeLetter,1300);
+}
+async function typeLetter(){
+ if(typed||typing)return;typing=true;
+ const note=$('note');note.style.display='block';note.innerHTML='';
+ note.addEventListener('click',()=>{skip=true},{once:true});
+ for(const para of letter){
+  const p=document.createElement('p');note.appendChild(p);
+  if(skip){p.textContent=para;continue}
+  for(let k=0;k<para.length;k++){if(skip){p.textContent=para;break}p.textContent=para.slice(0,k+1);await new Promise(r=>setTimeout(r,22))}
+  await new Promise(r=>setTimeout(r,skip?0:300));
+ }
+ typed=true;typing=false;$('n2').style.display='inline-flex';
+}
+$('env').addEventListener('click',openEnv);
+$('env').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openEnv()}});
+$('n2').addEventListener('click',()=>go(3));
+
+/* 3 days */
+function countDays(){
+ const start=new Date(2025,1,13);const d=Math.floor((Date.now()-start)/864e5);
+ const el=$('dcount');let n=0;const step=Math.max(1,Math.ceil(d/45));
+ const t=setInterval(()=>{n=Math.min(d,n+step);el.textContent=n.toLocaleString('en-IN');if(n>=d)clearInterval(t)},25);
+}
+
+/* 4 traits */
+const traits=[
+ ['p076','certified bakchod','carefree, pagal, aur har jagah ki sabse funny insaan. tere saath ek second bhi boring nahi jaata'],
+ ['p030','zero chill','ek minute road sign ko laat maar rahi hoti hai, agle minute sabka khayal. sharam naam ki cheez nahi, aur mujhe yahi pasand hai'],
+ ['p015','dene wali','tere paas khud kuch na ho tab bhi tu mujhe kuch na kuch deti hai. tu sochti hai mujhe dikhta nahi. har baar dikhta hai'],
+ ['p066','meri mumma, secretly','khana khaya? paani piya? pahunch gaya? tu mera aise khayal rakhti hai jaise main tera baccha hu. kisi ne aise kabhi nahi kiya'],
+ ['x_firstride','rider','helmet pehen ke jab nikalti hai na, alag hi level ka confidence hota hai. tujhe dekh ke mujhe himmat milti hai'],
+ ['p042','saaf dil','tere pyaar mein koi game nahi, koi drama nahi. itna pure hai ki roz lagta hai main kitna lucky hu']
+];
+$('traits').innerHTML=traits.map(t=>`<div class="trait"><img loading="lazy" src="photos/${t[0]}.jpg" alt=""><div><h3>${t[1]}</h3><p>${t[2]}</p></div></div>`).join('');
+
+/* 5 scrapbook */
+const ids=[1,2,3,5,6,7,8,10,12,14,16,18,19,20,21,23,24,25,26,28,29,31,32,34,36,37,38,39,41,44,46,47,50,52,53,54,55,56,57,58,60,61,62,63,64,66,67,68,70,71,72,73,75,77,78,79,81,82,84];
+const caps=["do bikes, ek road, aur meri favourite insaan", "hotel ka sabse best view toh ye tha", "ulta photo, phir bhi meri fav shakal", "tu views ke peeche, main tere peeche", "pahaad peeche the, main phir bhi tujhe dekh raha tha", "isko mujhse pehle pyaar mil gaya. jealous", "red lights aur tu. bas", "is photo mein do chaand hai", "lift selfies = hamari love language", "hariyali mein kho gayi, maine dhoondh liya", "jharna, geele joote, full dil", "samundar ki hawa aur tere baal mere muh mein", "pyjama wale din best din hote hai", "wall pe purpose of life likha hai. mera purpose tu hai", "fries pehle, baaki sab baad mein", "yaha deewaron pe bhi bikers hai lol", "menu decide karne mein 20 min. classic bunty", "aise naach rahi thi jaise koi dekh nahi raha. main dekh raha tha", "cheers bakchod", "mirror mirror on the wall, cutest couple of them all", "candle light mein aur pyaari lagti hai", "andhera tha, par tu chamak rahi thi", "jheel, pahaad, prayer flags aur tu", "sukoon", "sunset + teri hasi = perfect", "thand thi, smile garam", "pata nahi yaha kya kar rahe the. iconic tho", "garba night. sab ghoom rahe the, main bas tujhe dekh raha tha", "khana + samundar = duniya ki sabse khush ladki", "aise hi chal ke aayi thi mere dil mein", "ek frame mein do cuties", "naya dost bana liya, as usual", "helmet on, dil fast", "gear on, kahin bhi chalenge saath", "ketchup se bola i love you", "date night wala glow", "peace, pyaar aur dessert", "ye look. har baar marta hu iss pe", "main bhi kabhi kabhi cute hota hu", "ek haath mein coffee, dusre mein mera dil", "tujhe teddy jitaya, tune mujhe jeet liya", "arcade ki rani", "pose dene mein PhD", "neon lights aur hum", "chopsticks expert (bilkul nahi)", "lean on me. hamesha", "dhoop thi, tu usse zyada chamak rahi thi", "chori ka kiss, zero regret", "mirror mein bhi hum hi achhe lagte hai", "bikes bhi saath parked, bilkul hamari tarah", "fairy lights aur meri fav insaan", "fairy lights ke neeche kisses", "ek aur. ruk nahi paaya", "paani mein ghutno tak, pyaar mein sar tak", "shrutivillea. tere naam ke phool, aur tu unse bhi zyada pyaari", "helmet hair, don't care", "bike meet tha, mujhe bas tu dikhi", "red mein bakchod", "next stop: adventure"];
+const strip=$('strip');
+strip.innerHTML=`<div class="pol"><figure><div class="ph"><img data-src="photos/x_beachgate.jpg" alt=""></div><figcaption>hum. bas aise hi, hamesha</figcaption></figure></div>`+ids.map((n,i)=>`<div class="pol"><figure><div class="ph"><img data-src="photos/p${String(n).padStart(3,'0')}.jpg" alt=""></div><figcaption>${caps[i]}</figcaption></figure></div>`).join('');
+const pols=[...strip.children];let pi=0;
+function loadNear(){for(let k=pi-1;k<=pi+2;k++){const im=pols[k]&&pols[k].querySelector('img');if(im&&!im.src)im.src=im.dataset.src}}
+function setCount(){$('pcount').textContent=(pi+1)+' / '+pols.length}
+strip.addEventListener('scroll',()=>{const w=strip.clientWidth||1;const n=Math.round(strip.scrollLeft/w);if(n!==pi){pi=n;setCount();loadNear()}},{passive:true});
+function toPol(n){n=(n+pols.length)%pols.length;strip.scrollTo({left:n*strip.clientWidth,behavior:'smooth'});pi=n;setCount();loadNear()}
+$('pprev').addEventListener('click',()=>toPol(pi-1));$('pnext').addEventListener('click',()=>toPol(pi+1));
+setCount();
+
+/* 6 jar */
+const reasons=["menu dekhne mein 20 minute lagati hai aur phir bhi mera wala order karti hai", "har kutte se 2 second mein dosti kar leti hai", "garba mein jab naachti hai na, poore ground mein bas tu dikhti hai", "chopsticks se kha nahi pati phir bhi try karti rehti hai", "helmet utaarne ke baad wale tere baal", "photos mein ulti seedhi shakal banati hai, aur phir bhi cute lagti hai", "jab hasti hai toh aankhein band ho jaati hai", "bina bole samajh jaati hai ki mujhe kya hua hai", "tu mujhe ek better insaan banna chahne pe majboor karti hai", "tere saath har random plan adventure ban jaata hai", "gusse mein bhi cute lagti hai. sach. (please gussa mat hona ye padh ke)", "4 saal ki dosti ke baad bhi aaj tak sabse zyada baatein tujhse hi karni hoti hai", "shrutivillea. bas", "tujhe dekh ke pata chal jaata hai mera din kaisa jaane wala hai", "aur kuch reasons ke words hi nahi hai. bas hai"];
+const glass=$('glass');const cols=['#ff6f91','#ffd36e','#ff9fb4','#fff3e6','#f7a8b8'];
+glass.innerHTML=reasons.map((_,i)=>`<i style="left:${8+Math.random()*120}px;bottom:${4+Math.floor(i/5)*22+Math.random()*8}px;background:${cols[i%5]};transform:rotate(${Math.random()*60-30}deg)"></i>`).join('');
+let order=reasons.map((_,i)=>i).sort(()=>Math.random()-.5),ri=0;
+function pull(){
+ const j=$('jar');j.classList.remove('pop');void j.offsetWidth;j.classList.add('pop');
+ const s=$('slip');s.classList.remove('in');void s.offsetWidth;s.classList.add('in');
+ s.textContent=reasons[order[ri%order.length]];ri++;
+ $('jarn').textContent=ri<reasons.length?`${Math.min(ri,reasons.length)}/${reasons.length}… aur tap kar`:'abhi ke liye itne. list kabhi khatam nahi hogi waise';
+}
+$('jar').addEventListener('click',pull);
+$('jar').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pull()}});
+
+/* 7 sorry */
+function reply(t){const r=$('sorryreply');r.textContent=t;r.style.display='block';$('n7').style.display='inline-flex'}
+$('fyes').addEventListener('click',()=>{reply('thank you mujhe phir se choose karne ke liye bebuu. is baar waste nahi karunga');burst()});
+$('fno').addEventListener('click',()=>reply('fair hai pankhudiyaa. time le. main earn karunga, abhi se'));
+
+/* 8 promises + coupons */
+const heart='<svg width="18" height="18" viewBox="0 0 24 24" fill="#ff6f91"><path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3.2 4.5 6.9 4.5c2 0 3.4 1.1 5.1 3 1.7-1.9 3.1-3 5.1-3 3.7 0 6 3.8 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg>';
+const proms=[["present rahunga,", "sirf reply nahi karunga"], ["phone side mein,", "jab tu baat kar rahi ho, poora dhyaan tujhpe"], ["plans main banaunga,", "har baar tu hi kyu banaye"], ["tujhe kabhi ro ke", "attention nahi maangna padega"], ["good morning se good night tak,", "tu mere din ka part rahegi, sirf end nahi"], ["khul ke pyaar karunga,", "waise hi jaise tu karti hai"]];
+$('prom').innerHTML=proms.map(p=>`<li>${heart}<span><b>${p[0]}</b> ${p[1]}</span></li>`).join('');
+const cps=[["ek poora din, phone silent", "sirf tu aur main, koi distraction nahi"], ["ek ride saath mein", "route tera, main peeche peeche"], ["unlimited forehead kisses", "no limit, no expiry"], ["agli ladai tu jeetegi", "koi sawaal nahi"], ["surprise date", "sab main plan karunga"], ["tera fav khana", "main khud leke aaunga"]];
+let used={};try{used=JSON.parse(store.get('cps')||'{}')}catch(e){used={}}
+function drawCps(){$('cps').innerHTML=cps.map((c,i)=>`<div class="cp${used[i]?' used':''}"><div><h3>${c[0]}</h3><p>${c[1]}</p></div><button data-i="${i}" aria-label="Redeem ${c[0]}">${used[i]?'used ✓':'use kar'}</button></div>`).join('')}
+drawCps();
+$('cps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=b.dataset.i;used[i]=!used[i];store.set('cps',JSON.stringify(used));drawCps()});
+
+/* 9 open when */
+const ow=[["thak gayi ho ride pe", "side mein ruk ja. paani pi. kuch proper kha, sirf chai nahi. 10 minute ka break le, road kahin nahi bhaag raha. tu kar legi, mujhe pata hai"], ["meri yaad aaye", "aankhein band kar. main peeche baitha hu aur tujhe speed ke liye tok raha hu. ab call kar. main uthaunga, kitna bhi busy hu"], ["mujhse gussa ho", "tu sahi hogi (usually hoti hai). bata kya kiya maine. is baar bina defend kiye sununga, promise. phir forehead kisses, coupon hai na"], ["neend na aaye", "upar dekh. tu jahan bhi hai, same aasmaan hai baccha. main bhi shayad jaag raha hu, tere baare mein soch ke"], ["pahunch jaaye", "pehle mujhe reached bhej, warna main pagal ho jaunga. phir jitna enjoy karna hai kar. aur photos bhejna, bohot saari"], ["kabhi hum pe doubt ho", "ye page wapas khol lena. itna sab ek din mein nahi banta bunty. main kahin nahi ja raha"]];
+let owr={};try{owr=JSON.parse(store.get('ow')||'{}')}catch(e){owr={}}
+function drawOw(){$('ows').innerHTML=ow.map((o,i)=>`<button class="ow${owr[i]?' read':''}" data-i="${i}"><span><small>open when</small>${o[0]}</span></button>`).join('')}
+drawOw();
+$('ows').addEventListener('click',e=>{const b=e.target.closest('.ow');if(!b)return;const i=+b.dataset.i;$('owt').textContent='open when '+ow[i][0];$('owb').textContent=ow[i][1];$('owm').classList.add('on');owr[i]=1;store.set('ow',JSON.stringify(owr));drawOw()});
+$('owc').addEventListener('click',()=>$('owm').classList.remove('on'));
+$('owm').addEventListener('click',e=>{if(e.target.id==='owm')$('owm').classList.remove('on')});
+
+/* 10 cake */
+const cake=$('cake');const cx=[64,100,130,160,196];
+cx.forEach((x,i)=>{const c=document.createElement('div');c.className='cdl';c.style.left=(x-6)+'px';c.style.bottom=(i%2?160:150)+'px';c.setAttribute('role','button');c.setAttribute('aria-label','Blow out candle');cake.appendChild(c)});
+let lit=cx.length;
+cake.addEventListener('click',e=>{const c=e.target.closest('.cdl');if(!c||c.classList.contains('out'))return;c.classList.add('out');lit--;
+ $('cakemsg').textContent=lit?`${lit} aur…`:'yayyy happy birthday bunty!! jo bhi maanga hai sab mile tujhe';
+ if(!lit){burst();playSong();$('n9').style.display='inline-flex'}});
+
+/* happy birthday music box (public domain melody) */
+function playSong(){
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ac=new AC();
+  const f={G4:392,A4:440,B4:493.9,C5:523.3,D5:587.3,E5:659.3,F5:698.5,G5:784};
+  const s=[['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2],['G4',.75],['G4',.25],['A4',1],['G4',1],['D5',1],['C5',2],['G4',.75],['G4',.25],['G5',1],['E5',1],['C5',1],['B4',1],['A4',2],['F5',.75],['F5',.25],['E5',1],['C5',1],['D5',1],['C5',2.5]];
+  let t=ac.currentTime+.1;const b=.42;
+  s.forEach(([n,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f[n];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d*b+.4);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d*b+.45);t+=d*b});
+ }catch(e){}
+}
+
+/* confetti */
+const cv=$('confetti'),ctx=cv.getContext('2d');let parts=[],raf=0;
+function burst(){
+ const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ const c=['#ff6f91','#ffd36e','#fff3e6','#ff9fb4','#7ee0c3'];
+ for(let i=0;i<130;i++)parts.push({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*12,vy:-Math.random()*13-3,s:4+Math.random()*5,c:c[i%5],r:Math.random()*6,life:0});
+ if(!raf)raf=requestAnimationFrame(step);
+}
+function step(){
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ parts.forEach(p=>{p.vy+=.32;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=.12;p.life++;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);ctx.restore()});
+ parts=parts.filter(p=>p.y<innerHeight+30&&p.life<260);
+ raf=parts.length?requestAnimationFrame(step):0;if(!raf)ctx.clearRect(0,0,innerWidth,innerHeight);
+}
+
+/* 11 */
+$('replay').addEventListener('click',()=>{go(2)});
+$('p11').addEventListener('animationstart',()=>{},{once:true});
+const montSeq=[['x_takitaki',''],['x_daman',''],['x_mahakumbh',''],['p009',''],['x_firstride',''],['p073',''],['p039',''],['p053',''],['p068',''],['x_marigold','']];
+const montCaps=['','','','','','','','','',''];
+function preloadMont(){montSeq.forEach(m=>{const i=new Image();i.src='photos/'+m[0]+'.jpg'})}
+let finDone=false;
+function finale(){
+ const p=$('p11');p.classList.remove('go');
+ const m=$('mont'),im=$('montimg'),cap=$('montcap');
+ const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce){p.classList.add('go');burst();return}
+ m.classList.add('on');let k=0;
+ const words=['taki taki','daman','mahakumbh','13 feb','pehli ride','aur bohot saare pal','','','',''];
+ (function nxt(){
+  if(k>=montSeq.length){m.classList.remove('on');p.classList.add('go');burst();setTimeout(burst,900);setTimeout(burst,1800);return}
+  im.style.animation='none';void im.offsetWidth;im.style.animation='';im.src='photos/'+montSeq[k][0]+'.jpg';cap.textContent=words[k]||'';
+  k++;setTimeout(nxt,k<=5?800:380);
+ })();
+}
+let wasOn=false;const obs=new MutationObserver(()=>{const on=$('p11').classList.contains('on');if(on&&!wasOn)finale();wasOn=on});obs.observe($('p11'),{attributes:true,attributeFilter:['class']});
+
+/* boot */
+if(Date.now()>=UNLOCK||preview){
+ const saved=parseInt(store.get('page')||'0',10);
+ if(store.get('in')==='1'&&saved>=2)go(saved);else go(1);
+}else{go(0);tick();lockT=setInterval(tick,1000)}
+}
+</script>
+</body>
+</html>
